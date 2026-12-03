@@ -567,6 +567,23 @@ export default {
       learn: "Usporedba s tvrtkama iste djelatnosti i veličine govori više od bilo koje referentne vrijednosti. Tvrtke za usporedbu čuvaju se samo u ovom pregledniku; iz datoteke s više godina uzima se posljednja godina.",
     },
 
+    welcome: {
+      title: "Dobro došli u Profitability Lens",
+      lede: "Saznajte za otprilike minutu koliko je tvrtka profitabilna. Nekoliko stavki iz računa dobiti i gubitka i bilance daje ocjenu od A do E, osam pokazatelja usporedno s referentnim vrijednostima djelatnosti i sažetak jednostavnim riječima.",
+      step1Title: "Unesite podatke",
+      step1: "Ispustite Excelovu ili CSV datoteku, zalijepite tablicu ili upišite iznose. Obavezni su samo prihodi od prodaje, ukupna aktiva te kapital i rezerve.",
+      step2Title: "Provjerite polja",
+      step2: "Svaka stavka iz datoteke pridružuje se polju i ocjena se odmah prikazuje. Premjestite stavku koja je završila u pogrešnom polju.",
+      step3Title: "Pročitajte rezultat",
+      step3: "Uz svaki pokazatelj stoje raspon referentnih vrijednosti i savjet kako ga poboljšati, a upozorenja su navedena. Uključite Učenje na vrhu stranice da biste vidjeli izračun.",
+      dropTitle: "Ispustite ovdje svoju Excelovu ili CSV datoteku",
+      dropNote: ".xlsx, .csv, .tsv ili .txt. Čita se u vašem pregledniku; ništa se ne šalje.",
+      example: "Isprobaj izmišljeni primjer",
+      start: "Upisat ću svoje podatke",
+      close: "Zatvori",
+      reopen: "Brzi početak",
+    },
+
     paste: {
       open: "Zalijepi iz Excela",
       title: "Lijepljenje iz Excela ili CSV datoteke",

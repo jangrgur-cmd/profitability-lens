@@ -123,7 +123,7 @@ async function shoot(cdp, shot) {
   await send("Page.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: view.width, height: view.height, deviceScaleFactor: view.scale, mobile: view.mobile });
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: shot.theme }] });
-  const prefs = { lang: "en", theme: shot.theme, learn: shot.learn ? "on" : "off" };
+  const prefs = { lang: "en", theme: shot.theme, learn: shot.learn ? "on" : "off", welcomed: "yes" };
   await send("Page.addScriptToEvaluateOnNewDocument", {
     source: `for (const [k, v] of Object.entries(${JSON.stringify(prefs)})) localStorage.setItem("profitability-lens/" + k, v);`,
   });

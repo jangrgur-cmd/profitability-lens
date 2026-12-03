@@ -20,7 +20,9 @@ import { renderWhatIf } from "./view-whatif.js";
 import { renderPath } from "./view-path.js";
 import { renderPeers } from "./view-peers.js";
 import { createPasteDialog } from "./view-paste.js";
-import { listenForFileDrop } from "../shared/file-import.js";
+import { createWelcome, shouldWelcome } from "./view-welcome.js";
+import { ratingTemplate } from "./template.js";
+import { downloadWorkbook, listenForFileDrop } from "../shared/file-import.js";
 import { formatAmountInput } from "../shared/format.js";
 import { t } from "../shared/i18n.js";
 import { decodeHandoff, HANDOFF_SOURCES } from "../shared/handoff.js";
@@ -67,6 +69,9 @@ const isOldest = (index) => index === app.years.length - 1;
 
 const inputId = (fieldId) => `f-${fieldId}`;
 
+/** The welcome window (view-welcome.js), built with the form. */
+let welcome;
+
 function buildForm() {
   const groups = GROUPS.map((group) => h("fieldset", { class: "field-group", id: `group-${group.id}` },
     h("legend", { id: `legend-${group.id}` }, group.label),
@@ -108,8 +113,21 @@ function buildForm() {
   });
   const paste = createPasteDialog({ latestYear: () => app.latestYear, industryId: () => $("industry").value, onApply: applyPaste });
   $("paste-table").addEventListener("click", () => paste.open());
-  // A file dropped on the page: an exported JSON file is imported, a table opens in the paste dialog.
-  listenForFileDrop((file) => (/.json$/i.test(file.name) ? importJsonFile(file) : paste.open(file)));
+  // A file dropped on the page or opened from the welcome window: an exported
+  // JSON file is imported, a table opens in the paste dialog.
+  const openFile = (file) => {
+    welcome.close();
+    if (/\.json$/i.test(file.name)) importJsonFile(file);
+    else paste.open(file);
+  };
+  welcome = createWelcome({
+    onFile: openFile,
+    onTemplate: () => downloadWorkbook(t("rating.template.filename"), ratingTemplate({ latestYear: app.latestYear })),
+    onExample: () => loadSample(SAMPLES[0]),
+    onStart: () => $(inputId(FIELDS.find((f) => f.required).id)).focus(),
+  });
+  $("open-welcome").addEventListener("click", () => welcome.open());
+  listenForFileDrop(openFile);
 }
 
 function buildField(field) {
@@ -621,6 +639,9 @@ function restore() {
 
 mountSiteHeader($("site-header"), { active: "rating", root: "./" });
 buildForm();
+// Decided before restore() clears a practice-case or hand-off link from the address.
+const firstVisit = shouldWelcome({ hasSavedFigures: savedHasFigures(), hasLink: Boolean(caseFromHash(location.hash) || decodeHandoff(location.hash)) });
 restore();
+if (firstVisit) welcome.open();
 // A hand-off link opened while this page is already showing changes only the hash.
 window.addEventListener("hashchange", () => { if (decodeHandoff(location.hash) || caseFromHash(location.hash)) restore(); });

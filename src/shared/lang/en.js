@@ -561,6 +561,23 @@ export default {
       learn: "Comparing companies of the same industry and size says more than any benchmark. Peers are kept in this browser only; a peer from a file with several years uses its latest year.",
     },
 
+    welcome: {
+      title: "Welcome to Profitability Lens",
+      lede: "See how profitable a company is in about a minute. A few lines from its income statement and balance sheet give an A–E grade, eight ratios against industry benchmarks and a summary in plain words.",
+      step1Title: "Add the figures",
+      step1: "Drop an Excel or CSV file, paste a table, or type the amounts in. Only revenue, total assets and total equity are required.",
+      step2Title: "Check the fields",
+      step2: "Each line of a file is matched to a field and the grade shows at once. Move any line that landed in the wrong field.",
+      step3Title: "Read the result",
+      step3: "Every ratio comes with its benchmark band and what to improve, and red flags are named. Turn on Learn at the top of the page to see the math.",
+      dropTitle: "Drop your Excel or CSV file here",
+      dropNote: ".xlsx, .csv, .tsv or .txt. Read in your browser; nothing is uploaded.",
+      example: "Try a fictional example",
+      start: "Type my own figures",
+      close: "Close",
+      reopen: "Quick start",
+    },
+
     paste: {
       open: "Paste from Excel",
       title: "Paste from Excel or a CSV file",

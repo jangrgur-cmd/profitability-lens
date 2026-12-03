@@ -71,6 +71,8 @@ File import (added after Phase 5): `src/shared/zip.js` and `xlsx.js` (read and w
 
 SQL (added after Phase 5): `sql/` holds `schema.sql` (tables `traffic`, `customers`, `discount_tiers`, `fx_rates` and the view `traffic_eur` with the dashboard's formulas), `db.mjs` (loads the messaging JSON into SQLite with the built-in `node:sqlite`), `run.mjs` (prints the results) and `queries/01…06`. `tests/sql.test.mjs` checks every query against `calc.js`.
 
+Welcome (added after Phase 5): `src/rating/view-welcome.js`, the first-visit window of Company rating (intro, three steps, file drop); shown once per browser (`welcomed` in localStorage), reopened by "Quick start".
+
 Motion (added after Phase 5): `src/shared/motion.js` (`captureMotion` before a redraw, `playMotion` after it, for elements marked with `motionKey`) and the motion section of `theme.css`. Both stop for `prefers-reduced-motion`.
 
 Languages (added during Phase 2): `src/shared/i18n.js` with `src/shared/lang/en.js` and `hr.js`. Engine texts (field labels, ratio names, flags, summaries) are getters that read the current language, so the pure modules stay testable in either language (`useLanguage("hr")` in tests). Croatian names for the messaging data (countries, months, customers…) are in the `data` section of `hr.js`; English names come from the data files. Assumption labels, notes and sources stay in English. The financial term list is `docs/terminology.md`.
