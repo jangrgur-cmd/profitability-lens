@@ -42,6 +42,8 @@ Type, paste or open (.xlsx or CSV) a table of customers, products, channels or r
 
 A worked segment analysis of a fictional business-messaging (CPaaS) provider: revenue and margin by country, channel and customer, a route heatmap, scenarios for operator price rises, exchange rates and SMS-to-WhatsApp migration, and all 209 assumptions with their sources. It was a [separate project](modules/messaging/README.md) that joined this one with its git history.
 
+**In SQL too:** [`sql/`](sql/) loads the case study's data into SQLite and answers its main questions in six commented queries: margin by country and channel, loss-making routes, top customers by gross profit, month-over-month change and profit concentration. A test checks that they give the dashboard's figures to the cent.
+
 ![Segment profitability: six product lines ranked by profit, two of them loss-making](docs/screenshots/segments.png)
 
 ### Learn mode, glossary and practice
@@ -113,6 +115,7 @@ python -m http.server
 | Command | What it does |
 |---|---|
 | `node --test` | all tests (the site and the messaging module) |
+| `node sql/run.mjs` | runs the six SQL queries on the messaging data and prints the results ([sql/README.md](sql/README.md)) |
 | `node modules/messaging/scripts/generate-data.mjs` | regenerates the messaging traffic data after editing its assumptions |
 | `node scripts/build-assumptions-doc.mjs` | regenerates `docs/assumptions.md` |
 | `node scripts/screenshots.mjs` | retakes the README screenshots with a local Edge or Chrome |
@@ -128,6 +131,7 @@ src/rating/      the rating engine (fields, ratios, benchmarks, rating) and its 
 src/segments/    the general segment module
 src/learn/       practice cases, quiz, glossary, cheat sheet
 modules/messaging/   the messaging case study
+sql/             SQL queries on the messaging data, with a SQLite loader
 tests/           node --test unit tests
 docs/            methodology, assumptions, terminology, screenshots
 ```

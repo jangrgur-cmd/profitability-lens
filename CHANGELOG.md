@@ -4,6 +4,10 @@ All notable changes to Profitability Lens. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Added
+
+- `sql/`: six commented SQL queries on the messaging case study (headline totals, margin by country and channel, loss-making routes, top customers by gross profit, month-over-month change, profit concentration), with a loader that builds a SQLite database from the case study's JSON data and a runner that prints the results (`node sql/run.mjs`). A test checks every query against the dashboard's own calculations.
+
 ## [1.1.0] – 2026-11-25
 
 Additions after Phase 5, and the first public release on GitHub Pages.
